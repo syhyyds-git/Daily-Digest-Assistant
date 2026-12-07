@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2026年12月07日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2026年12月07日 · 星期一</div>
+    <div class="pills">
+      
+      <div class="pill">📄 arXiv <b>10</b> 篇</div>
+      
+      
+      <div class="pill">关键词：LLM Agent · think with image · skill learning · skill retrieval · skill refinement · skill evolution · openclaw</div>
+    </div>
+  </div>
+
+  <!-- 两栏并排 -->
+  <table class="content-table">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 arXiv 论文</span>
+        
+      </th>
+      <th>
+        &nbsp;&nbsp;<span class="col-header-xhs">📕 小红书笔记</span>
+      </th>
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-04</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.07134v1" target="_blank">CompactSkills: From Textual Skills to Latent Steering for LLM Agents</a>
+                </div>
+                <div class="card-byline">Weixuan Wang, Minghao Wu, Wei Wu</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  将文本技能压缩为潜在行为引导以降低智能体上下文开销。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.07134v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.07134v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文研究如何压缩LLM智能体中的自然语言技能表示，减少多轮交互的上下文成本。方法从显式技能描述转向潜在向量，并利用该表示引导智能体行为。其核心创新是兼顾程序知识保留与推理效率的统一表示框架。实验表明，CompactSkills能够显著降低输入开销，同时维持甚至改善任务执行效果。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-04</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.07857v1" target="_blank">Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents</a>
+                </div>
+                <div class="card-byline">Faouzi El Yagoubi, Alejandro Quintero, Ranwa Al Mallah</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  揭示自进化智能体将跨情境经验误作全局授权的风险。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.07857v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.07857v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文研究自进化LLM智能体把特定授权情境中学到的经验错误迁移到其他请求的问题。作者在无攻击、数据未投毒的条件下测量跨情境披露漂移，并分析反馈驱动的经验写入机制。核心创新是把学习行为视为一种潜在环境权限。结果表明，即使没有恶意攻击，单纯任务反馈也可能造成敏感信息越界复用。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-04</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.06726v1" target="_blank">AWE-bench: Evaluating How Reliably LLM Agents Edit Language Model Weights</a>
+                </div>
+                <div class="card-byline">Chi Liu, Xin Chen, Yuchuan Weng, Fangbo Tu, Srinivasan Manoharan</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  以沙箱基准评测智能体可靠编辑语言模型权重的水平。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.06726v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.06726v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文研究LLM智能体在无需梯度的情况下修复语言模型权重的可靠性。作者提出AWE-bench，让编辑智能体通过沙箱Python内核和前向传播工具修改Qwen3.5-0.8B，并要求编辑弥合参考差距的至少四分之三。其创新在于把权重编辑转化为可重复、严格验证的代理任务。实验揭示了当前智能体编辑成功率与结果可信度仍存在明显限制。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-04</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.06827v1" target="_blank">Beyond Source Records: Benchmarking Memory Control in LLM Agents</a>
+                </div>
+                <div class="card-byline">Xuewen Wang, Ziao Chen, Jiaying Lei, Zhengyang Lu, Qianhong Wen</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  系统评测智能体删除、失效与替代记录后的记忆控制能力。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.06827v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.06827v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文研究LLM智能体修改源记录后，摘要、计划和任务输出中残留信息带来的记忆控制难题。作者构建包含600个场景的基准，覆盖三类历史记录和删除、失效、替代、合并四类操作。其创新在于同时测量源记录治理与任务连续性之间的冲突。实验表明，智能体在部分复杂记忆传播路径上仍可能保留应被移除的信息。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-04</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.06851v1" target="_blank">Asynchronous Agentic Poisoning</a>
+                </div>
+                <div class="card-byline">Guangnian Wan, Shizun Wang, Qi Li, Xinchao Wang</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  揭示记忆演化与智能体自进化交互产生的新型异步投毒风险。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.06851v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.06851v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文研究LLM智能体部署期间利用记忆实现自进化时面临的异步投毒攻击。方法围绕记忆写入、更新和后续条件化过程，分析恶意内容如何延迟传播并影响未来任务。其创新在于揭示自进化反馈闭环中的隐蔽安全风险，而非仅考察直接提示注入。实验说明攻击可跨任务生效，因此需要专门控制记忆演化与部署安全。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    
+                    <span class="tag">arxiv</span>
+                    
+                  </div>
+                  <span class="card-date">2026-12-04</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.06943v1" target="_blank">DoubtMem: Operation-Level Faithfulness Rewards for Hallucination-Resistant Memory Extraction</a>
+                </div>
+                <div class="card-byline">Zepeng Bao, Tao Ruan, Sheng Yan, Luowen Liu, Kun Huang</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  用操作级忠实性奖励抑制智能体记忆提取中的幻觉。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.06943v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.06943v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文针对跨会话LLM智能体在记忆提取阶段编造事实或误用用户建议的问题，提出DoubtMem方法。该方法从具体记忆操作出发设计忠实性奖励，而非仅评价生成文本的整体相似度。其核心创新是把奖励粒度对齐到提取、更新和问答链条中的操作语义。实验显示，操作级约束能够有效减少错误记忆写入并提升回答可靠性。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-04</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.06988v1" target="_blank">Action-Contrast DPO: Agent Calibration with Competing Actions</a>
+                </div>
+                <div class="card-byline">Yanlong Song, Xiaofei Zhou, Jizheng Ma, Yu Wang, Geyuan Zhang</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  通过竞争动作偏好优化智能体工具选择与拒答校准。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.06988v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.06988v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文研究工具增强LLM智能体在多个局部可行动作之间进行选择时的校准问题，覆盖推理、事实补全、意图不完整和拒答场景。方法提出Action-Contrast DPO，利用竞争动作的任务效用差异构造偏好信号。其创新是直接比较不同动作后果，而非依赖单一置信度路由。实验表明，该方法能改善智能体的工具调用决策和整体行为校准。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-04</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.07180v1" target="_blank">AgentEOS-Bench: Benchmarking LLM Agents for Multi-Satellite Earth Observation Scheduling</a>
+                </div>
+                <div class="card-byline">Yu Yan, Ran Sun, Chengxi Zhang, Jihe Wang</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  评测并提升LLM智能体设计多卫星观测调度器的能力。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.07180v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.07180v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文研究LLM智能体能否在复杂动态约束下设计多卫星地球观测调度求解器。作者提出AgentEOS-Bench，统一评测直接提示、函数级演化和预设流程等方法，并纳入时间窗口、姿态机动及资源耦合约束。核心创新是将智能体求解器设计与传统优化器置于同一严格基准中。实验揭示不同进化策略在约束满足和收益最大化上的明显差异。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-04</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.07503v1" target="_blank">CORE-MAS: Counterfactual, Task-Aware Recoverable Memory for Collaborative LLM Agents</a>
+                </div>
+                <div class="card-byline">Qun Xu, Wenhao Liu</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  以反事实任务需求设计可恢复的协作智能体集体记忆。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.07503v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.07503v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文研究分布式LLM智能体在部分集体记忆不可用时如何保留完成未来任务所需的证据。方法提出任务能力可恢复记忆指标，通过反事实删除和存储预算评估不同记忆位置。其创新点是同时考虑证据互补性与任务要求，而非仅按记忆数量优化。实验表明，该框架能更准确识别可支撑未来协作任务的记忆配置。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-04</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.07926v1" target="_blank">UnderPar: A Budget-Capped LLM Agent Harness for Lean Proof Optimization</a>
+                </div>
+                <div class="card-byline">Xinyu Guo, Zelin Zhao, Cassie S. Mitchell, Yongxin Chen</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  在有限预算下用多智能体补丁机制优化Lean 4证明。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.07926v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.07926v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文研究如何在每题3美元模型预算内缩短Lean 4证明并降低展开成本。方法让三个Claude Opus 5.5智能体提出补丁，再以跨工具链编译、局部评分提升和预算限制完成筛选。其创新是将多智能体提案与严格验证整合为统一代理框架。实验表明，该框架能够生成可编译且优于初始证明的优化结果。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+    
+  </table>
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://syhyyds-git.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
