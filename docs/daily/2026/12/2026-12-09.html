@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2026年12月09日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2026年12月09日 · 星期三</div>
+    <div class="pills">
+      
+      <div class="pill">📄 arXiv <b>9</b> 篇</div>
+      
+      
+      <div class="pill">关键词：LLM Agent · think with image · skill learning · skill retrieval · skill refinement · skill evolution · openclaw</div>
+    </div>
+  </div>
+
+  <!-- 两栏并排 -->
+  <table class="content-table">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 arXiv 论文</span>
+        
+      </th>
+      <th>
+        &nbsp;&nbsp;<span class="col-header-xhs">📕 小红书笔记</span>
+      </th>
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">skill refinement</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-08</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.12383v1" target="_blank">Forth-and-Back: Experiential Learning for Self-Evolving Agents through Back-Propagated Failure Attribution</a>
+                </div>
+                <div class="card-byline">Jiaxi Li, Huaqin Zhao, Zhisheng Qi, Haowen Xu, Bing He</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  通过失败归因反传实现智能体经验学习与持续自演化
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.12383v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.12383v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文研究自演化智能体如何从成功与失败轨迹中提取可复用经验，尤其针对既有方法仅整体分析失败的局限。核心创新是沿执行链回溯错误根因，并将归因结果反传到技能与行动选择层。方法使失败能够更精准地转化为后续改进依据，增强跨任务经验复用和持续自我改进能力。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">skill evolution</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-08</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.13341v1" target="_blank">EvoSkillQA: Failure-Driven, Regression-Gated Evolution of Web Question Answering Skill Libraries</a>
+                </div>
+                <div class="card-byline">Wei Yuan, Luoxuan Weng, Qianghuai Jia, Feng Gu, Longyue Wang</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  提出失败驱动且回归门控的网页问答技能库演化框架
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.13341v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.13341v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文针对技能库修改可能导致历史能力退化和技能间干扰的问题，提出EvoSkillQA框架。其核心是将失败视为变更触发信号，而非直接准入依据，并通过回归门控审查每次技能编辑。方法可控制共享技能库的风险，避免局部改进破坏既有能力，为持久化技能演化提供更稳健机制。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">skill evolution</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-08</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.13587v1" target="_blank">Reference-Free Skill-Based Self-Evolution for Professional Work</a>
+                </div>
+                <div class="card-byline">Ziru Chen, Ramya Sree Boppana, Linfeng Song, Mehran Khodabandeh, Nanyun Peng</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  面向专业任务研究无外部验证器的智能体技能自演化机制
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.13587v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.13587v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文研究专业工作中成功标准隐式、难以验证时，智能体如何从执行经验中自主演化技能。核心创新是摆脱对外部验证器的依赖，使系统依据任务反馈识别技能改进方向。实验表明，参考自由机制可在缺少可靠评价信号的环境下持续优化表现，为真实场景中的技能学习提供新路径。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-08</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.12448v1" target="_blank">Kinex: One Self-Improving Agent for Every Robot</a>
+                </div>
+                <div class="card-byline">Chenxiao Gao, Rushi Qiang, Haitong Ma, Yizhou Zhao, Huijie Tang</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  构建面向多类机器人的统一自我改进智能体Kinex
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.12448v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.12448v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文针对机器人智能体依赖任务专用封装、无法积累跨任务经验的问题，提出通用自改进智能体Kinex。其核心创新是统一连接基础模型、机器人控制接口和可积累经验的工具机制，缓解仿真与硬件时序差异。方法强调从实际运行反馈中持续完善能力，为跨机器人迁移和通用具身代理奠定基础。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-08</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.12582v1" target="_blank">HarnessNet: From Engineered Harnesses to Unified Neural Feedback Control</a>
+                </div>
+                <div class="card-byline">ZiYi Dong, Hao Li, Weijian Deng, Yunhe Su, Liang Lin</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  以统一神经反馈控制替代人工设计的智能体运行框架
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.12582v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.12582v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文指出，智能体表现不仅取决于语言模型，也受到上下文组织、命令执行、调用时机和停止策略等外部框架影响。核心创新是提出HarnessNet，将传统手工设计的运行框架转化为可统一学习的神经反馈控制机制。方法旨在提升长时程智能体的任务表现，并减少逐个工程设计代理控制器的成本。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    
+                    <span class="tag">arxiv</span>
+                    
+                  </div>
+                  <span class="card-date">2026-12-08</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.12838v1" target="_blank">RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research</a>
+                </div>
+                <div class="card-byline">Xinyu Ye, Kaiwen Xiong, Haoqin Tu, Siwei Han, Haonian Ji</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  用可执行研究任务评测智能体递归自我改进的真实收益
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.12838v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.12838v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文提出RSI-Exam 1.0，用于评估大语言模型智能体能否在长时间研究循环中真正改进，而非仅完成代码修改和实验运行。核心创新是围绕可执行研究任务检验方法在未见输入上的泛化能力，并区分流程可运行与能力可提升。基准揭示了递归自我改进中局部指标优化与真实研究进步之间的差距。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-08</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.13082v1" target="_blank">OpticsLab: Can LLM Agents Run Laboratory Experiments?</a>
+                </div>
+                <div class="card-byline">Hongjin Qian, Jingsong Gao, Lei Xiong, Yuyang Hu, Guanting Dong</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  评测大语言模型智能体在真实实验室中自主开展实验的能力
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.13082v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.13082v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文研究大语言模型智能体能否在有限预算、噪声仪器和现实实验条件下完成可验证的科学研究，而非仅给出理论论证。其核心是构建实验室执行闭环，将规划、操作、观察和调整连接起来。评测强调方案能否在实验台上取得有效结果，揭示了推理能力与真实科研执行之间的重要差距。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-08</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.13219v1" target="_blank">EnMem: Experience as Intuitive Encoder Memory</a>
+                </div>
+                <div class="card-byline">Tianyi Li, Wenxuan Dong, Nan Wang, Donger Luo, Xinyun Zhang</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  将经验编码为可快速调用且可独立更新的直觉记忆
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.13219v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.13219v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文针对智能体规则更新慢、旧习惯难删除以及外部记忆检索不及时的问题，提出EnMem直觉编码器记忆。核心创新是将可编辑规则与快速执行经验分离，使经验能够被内部化并按任务条件调用。方法兼顾规则变化和实时决策，旨在提升智能体在持续交互中的适应速度与执行稳定性。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-08</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.13350v1" target="_blank">The Hegel Machine: Epistemic Recursive Self-Improvement Where the History of Assumptions Is the Theory Itself</a>
+                </div>
+                <div class="card-byline">Yifan Zhang</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  提出以假设历史为理论核心的递归自我改进智能体
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.13350v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.13350v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文针对持续学习型智能体在保留原始历史与抛弃旧理论之间的困境，提出Hegel Machine机制。其核心思想是维护假设及适用边界的历史结构，通过异常触发概念抽象和理论扩展，而非简单追加日志。该设计旨在减少重复计算与知识遗忘，使智能体能够更稳健地持续修正自身理论。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+    
+  </table>
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://syhyyds-git.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
