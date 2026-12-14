@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2026年12月14日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2026年12月14日 · 星期一</div>
+    <div class="pills">
+      
+      <div class="pill">📄 arXiv <b>10</b> 篇</div>
+      
+      
+      <div class="pill">关键词：LLM Agent · think with image · skill learning · skill retrieval · skill refinement · skill evolution · openclaw</div>
+    </div>
+  </div>
+
+  <!-- 两栏并排 -->
+  <table class="content-table">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 arXiv 论文</span>
+        
+      </th>
+      <th>
+        &nbsp;&nbsp;<span class="col-header-xhs">📕 小红书笔记</span>
+      </th>
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">skill learning</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-11</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.18043v1" target="_blank">Practice to Recover, Learn to Practice: Recursive Self-Improvement of Assembly Recovery through Real-to-Sim Practice</a>
+                </div>
+                <div class="card-byline">Zhiling Chen, Jingzhan Ge, Guanxiang Jing, Ruimin Chen, Mohsen Imani</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  真实到仿真的装配恢复技能学习与递归自我改进
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.18043v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.18043v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文指出精密装配中零件可能倾斜或未完全就位，即使视觉观测看似成功，恢复学习需要能捕捉这些物理失效并适应机器人能力变化。RePract提出real-to-sim-to-real框架，将恢复技能学习与自适应练习生成相互耦合，从冻结的名义装配策略出发。核心创新是「练习生成」与「技能学习」的递归互促。实验显示该框架提升了恢复成功率与跨对象泛化能力。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-11</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.18128v1" target="_blank">VEL: Verifiable Experiential Learning for Recursive Self-Improving Agents</a>
+                </div>
+                <div class="card-byline">Zhengzhou Cai, Yuxin Chen, Siyue Hao, Ziang Ye, Zihan Wang</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  面向递归自我改进智能体的可验证经验学习框架
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.18128v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.18128v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文聚焦长程任务中LLM智能体需从以往尝试中提炼并复用有效知识的「经验学习」能力，提出VEL（可验证经验学习），并将其用于递归自我改进智能体。核心创新在于为经验提取与复用加入可验证环节，保证进入记忆的知识质量而非盲目累积失败教训。实验表明VEL在长程决策任务上稳定优于无验证的经验学习基线，且随递归轮次持续改进。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-11</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.18226v1" target="_blank">CoWISE: Jointly Training LLM Agents and World Models to Express and Use World Information</a>
+                </div>
+                <div class="card-byline">Qing Zong, Yue Guo, Zecong Tang, Yisen Gao, Jiayu Liu</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  CoWISE：联合训练智能体与世界模型以表达有用世界信息
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.18226v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.18226v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文指出世界模型多以复现真实下一观测为目标，用于指导智能体决策时会把模型容量浪费在无关细节上，甚至淹没决策所需信息。CoWISE从智能体的任务结果中联合学习世界模型预测的内容与形式。核心创新是让世界模型按「决策需要」而非「观测重建」来表达信息。实验表明该训练目标能提升智能体在长程任务与工具交互场景中的决策表现。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    
+                    <span class="tag">arxiv</span>
+                    
+                  </div>
+                  <span class="card-date">2026-12-11</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.18238v1" target="_blank">Management-Driven AI Agent Teams for Accelerating Computational Engineering Research</a>
+                </div>
+                <div class="card-byline">Zehao Ye, Xinghui Tao, Maziyar Bahri, Huamei Zhu, Qian Zhang</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  管理驱动的LLM智能体团队加速计算工程研究
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.18238v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.18238v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>计算工程问题常为多物理场耦合、数据来自多种传感与解释方法，解法空间庞大且依赖专家判断与手工实验。该探索性研究考察如何组织并「管理」LLM智能体团队以加速求解，把角色分工、流程编排与评估机制作为核心杠杆，而非单纯依赖模型能力。实验表明有明确管理结构的智能体团队优于松散协作的自动化流程，并能减少人工实验轮次。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-11</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.18321v1" target="_blank">How Humans Could Tame AI Agents: Contract-Based, Ontology-Grounded and Verifiable Governance of LLM Agents</a>
+                </div>
+                <div class="card-byline">Yannis Tzitzikas, Grigorios Tsagkatakis</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  以契约与本体约束治理LLM智能体的行为边界
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.18321v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.18321v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文探讨人类能否像约束强力行动者那样约束LLM智能体：智能体会调用API、转账、修改代码和发送消息，而提示词与对齐无法限定其能力上限。作者提出用共享词汇表中的显式契约、由智能体无法覆盖的权威机构来执行，并结合本体与可验证机制形成治理体系。结论是制度化的契约式约束可为智能体行为提供可审计、可追责的硬边界。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    
+                    <span class="tag">arxiv</span>
+                    
+                  </div>
+                  <span class="card-date">2026-12-11</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.18369v1" target="_blank">QiMeng-KernelAgent: Closing the Feedback-Action Loop for High-Performance Kernel Generation</a>
+                </div>
+                <div class="card-byline">Wenyi Li, Shaohui Peng, Jiangwei Liu, Rulan Ai, Yuanbo Wen</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  面向高性能GPU内核生成的反馈—动作闭环智能体框架
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.18369v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.18369v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文针对LLM智能体生成GPU内核时优化token消耗大、性能远逊专家的问题，提出QiMeng-KernelAgent，构建「反馈—动作」闭环，将运行时与性能剖析反馈直接转化为迭代优化动作。核心创新在于把性能反馈结构化接入内核生成与调优循环，减少无效生成。实验显示该框架能显著缩小与专家手写内核之间的性能差距，并提升内核通过验证的比例。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-11</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.18837v1" target="_blank">Distinguishing Abstraction from Withholding in LLM Agent Privacy Evaluation</a>
+                </div>
+                <div class="card-byline">Yi-Kai Yang, Pei-Cing Huang, Ci-Siang Chen, Chan-Tung Ku, Yihuang Kang</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  区分LLM智能体隐私评估中的抽象化与隐瞒行为
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.18837v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.18837v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文研究LLM智能体的隐私泄露评估，指出仅用泄露成功率无法区分「提供较粗略版本」与「完全拒绝披露」。作者在182个ConVerse案例上比较八种防御配置，并引入预先定义的「可接受披露层级」作为基准。核心创新是把披露粒度显式纳入评测，区分抽象化与 withholding 两种行为。结论表明仅看成功率会高估智能体的隐私忠实性，需结合粒度判定越界情况。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    
+                    <span class="tag">arxiv</span>
+                    
+                  </div>
+                  <span class="card-date">2026-12-11</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.18004v1" target="_blank">Ontology-Driven Agents for Industrial Asset Operations</a>
+                </div>
+                <div class="card-byline">Z. Zhang, Y. Liu, H. Chen</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  本体驱动的工业资产运维智能体与数据检索可靠性
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.18004v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.18004v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文研究工业资产运维场景，智能体需同时推理设备层级、高频传感遥测、失效模式映射与维护历史；当记录分散于扁平工具接口、步骤间以非结构化文本传递时，可能取错同名传感器的测量值。作者提出本体驱动的方案，用本体统一层级语义、消除命名歧义并保留结构化上下文。实验显示其显著提升测量检索准确性与运维决策可靠性。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-11</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.18054v1" target="_blank">RefCompiler: Compiling Declarative Specifications over Opaque Data References for Tool-Augmented LLM Agents</a>
+                </div>
+                <div class="card-byline">Xiangcheng Zhan, Zile Chen</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  RefCompiler：为工具增强智能体编译声明式数据引用
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.18054v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.18054v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文关注工具增强LLM智能体查询结构化数据库生成交互式可视化与分析报告时的数据忠实性问题：既有流程要么直接复制原始表格，要么在特权容器中执行不受约束的代码。RefCompiler把声明式规范编译到不透明数据引用上，以引用为中间层绑定数据来源并限制执行。实验显示其产出更忠实于源数据，同时更易审计与复现。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-11</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.18102v1" target="_blank">CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery</a>
+                </div>
+                <div class="card-byline">Yiyang Chen, Longfei Chen, Junjie Li, Zihan Wang, Keyun Luo</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  面向仓库级智能体漏洞发现的可控基准CyberPlayground
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.18102v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.18102v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文指出LLM智能体被广泛用于审计软件仓库，但已知CVE评测易受预训练污染，现有合成语料缺乏真实性，且既有基准设计僵化、只看结果数量。CyberPlayground提出可控的仓库级智能体漏洞发现基准，通过可控环境与过程化评估替代仅看结局的评测。实验表明该基准能更公平地区分不同模型的漏洞挖掘能力，并揭示流程性差异。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+    
+  </table>
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://syhyyds-git.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
