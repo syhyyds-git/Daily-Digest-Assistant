@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2026年12月15日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2026年12月15日 · 星期二</div>
+    <div class="pills">
+      
+      <div class="pill">📄 arXiv <b>10</b> 篇</div>
+      
+      
+      <div class="pill">关键词：LLM Agent · think with image · skill learning · skill retrieval · skill refinement · skill evolution · openclaw</div>
+    </div>
+  </div>
+
+  <!-- 两栏并排 -->
+  <table class="content-table">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 arXiv 论文</span>
+        
+      </th>
+      <th>
+        &nbsp;&nbsp;<span class="col-header-xhs">📕 小红书笔记</span>
+      </th>
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-12</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.19887v1" target="_blank">QoSkill: Unifying Skill Selection and Execution for QoS-Aware LLM Agents</a>
+                </div>
+                <div class="card-byline">Jingyuan Zheng, Dongjing Wang, Xin Zhang, Haoxuan Li, Kai Wang</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  统一技能选择与执行以提升智能体服务质量
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.19887v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.19887v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文研究复杂任务中如何为LLM智能体选择并可靠执行可复用技能。QoSkill不再只依据功能相关性检索技能，而是同时考虑任务需求、资源消耗和技能交付质量，并联合优化选择与执行过程。其核心贡献是把技能匹配和服务质量约束纳入统一框架。实验表明，该方法能降低执行开销，并改善复杂任务的结果质量与稳定性。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">skill learning</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-12</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.20113v1" target="_blank">DxSkill: How Feedback Shapes Clinical Agents&#39; Learning from Experience</a>
+                </div>
+                <div class="card-byline">Jiawei Xu, Yiming Xiong, Yining Wu, Jinrui Fang, Eunseo Kang</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  临床智能体利用反馈持续修订诊断技能
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.20113v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.20113v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文探索临床LLM智能体能否像医生一样从病例实践中形成并改进可复用技能。DxSkill框架使智能体完成诊断、回顾每次诊疗经历，并直接修订技能文本，无需更新模型权重。核心创新是以经验反思驱动技能精炼闭环。结果显示，该机制能够改善后续诊断表现，使临床推理知识以更稳定、可积累的方式沉淀。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">skill evolution</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-13</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.20695v1" target="_blank">Token-Efficient Agent Skill Evolution via Adaptive Experience Selection and Empirical Convergence</a>
+                </div>
+                <div class="card-byline">Wenzhe Zhang, Jiaxin Qi, Jiaying Li, Baisheng Lai, Jianqiang Huang</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  以自适应经验选择降低智能体技能演化成本
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.20695v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.20695v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文聚焦技能演化中的高令牌开销，分析多批次训练中样本重复和处理过程重复两类冗余。提出自适应经验选择机制，仅保留对当前技能改进最有价值的执行反馈，并依据经验收敛情况调整后续采样。实验显示，该方法在维持技能改进效果的同时显著减少令牌消耗，为低成本、可扩展的技能演化提供方案。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">skill learning</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-13</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.20904v1" target="_blank">RTGR: Request, Teach, Ground, and Reuse for Agentic Robot Skill Learning through Kinesthetic Teaching</a>
+                </div>
+                <div class="card-byline">Wonjun Jo, Yohan Park, Nam Hyeon-Woo, In So Kweon, Tae-Hyun Oh</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  通过示教教学让机器人学习可复用运动技能
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.20904v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.20904v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文研究真实机器人环境中LLM编程智能体难以通过试错发现受障碍和物理约束运动的问题。提出请求、教学、落地与复用框架RTGR，让人类通过直接引导机器人提供示范，再将经验转化为可执行技能代码。其主要创新是把物理示教引入技能发现流程。实验显示，该方法能提高复杂运动技能的学习与复用效率。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-13</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.21080v1" target="_blank">Onus: Guilty Until Proven Better - Self-Improving Tool-Using Agents Without Verifiers</a>
+                </div>
+                <div class="card-byline">Yousef A. Radwan, Ahmad Yehia, Aly O. Abdelkareem, Abdelrahman Mohamed, Hesham Omran</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  无验证器条件下实现工具智能体包级自改进
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.21080v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.21080v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文研究无法获得可信验证器时，工具型LLM智能体如何改进包含提示、技能、工具授权和代码的整体包。方法关注候选包变更的选择机制，而不依赖人工奖励或固定评分器。其创新在于将技能重构与代理配置共同视为可演化资产。实验表明，仅按基准最高分或LLM裁判偏好保留改动容易过拟合，需要更稳健的改进与验证策略。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-14</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.21547v1" target="_blank">BubbleTune: Moving Agent Experience into Weights with Spare Serving Capacity</a>
+                </div>
+                <div class="card-byline">Jianshu She, Jiaxuan Chen, Anton Egorov, Lan Wei, Zonghang Li</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  将智能体文本经验压缩进模型权重
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.21547v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.21547v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文针对智能体依赖提示词、技能库和记忆导致上下文持续膨胀的问题，提出BubbleTune，将文本化经验迁移到模型权重中。方法利用闲置服务容量进行测试时训练，使常用操作经验可被内部调用，不再反复注入提示。核心创新是以参数化方式沉淀技能。实验显示，该方案显著降低提示长度与首令牌延迟，同时保持任务执行能力。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-14</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.22756v1" target="_blank">ActiveTool Discovery and Retrieval for LLM Agents: From Relevance toExecution</a>
+                </div>
+                <div class="card-byline">Mohammad Asadolahi, Amirfarhad Farhadi, Azadeh Zamanifar, Touraj BaniRostam, Samira Talebi</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  面向大目录的智能体工具主动发现与检索框架
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.22756v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.22756v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文研究LLM智能体如何在MCP服务器和Agent Skills等大型目录中发现并调用完成任务所需的能力。方法将工具发现建模为获取控制问题，明确拆分“选择目标能力”和“生成检索查询”两个环节。核心创新是分别建模语义相关性与查询表达误差。结果表明，该拆分能减少能力定位偏差，提升工具检索及后续执行的成功率。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-12</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.19732v1" target="_blank">Yimao: Goal-Centered Agents for Long-Horizon Tasks in Open Environments</a>
+                </div>
+                <div class="card-byline">Chengshuo Zhai, Haoyun Deng, Liye Feng, Josh Chen, Jian Liu</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  用动态目标树抑制长程智能体的目标漂移
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.19732v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.19732v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文针对长时间运行的自主LLM智能体容易目标漂移和错误宣告完成的问题，提出Yimao框架。其核心设计是外部动态目标树与双向目标—行动循环，将持久目标管理同局部工具执行解耦，并依据行动结果持续更新目标状态。实验表明，该机制能减少长程任务中的偏离与虚假完成，提高开放环境下的任务持续性。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    
+                    <span class="tag">arxiv</span>
+                    
+                  </div>
+                  <span class="card-date">2026-12-14</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.21809v1" target="_blank">Policy-Conditioned Agentic Teaching: LLMs as Teachers that Improve VLA Performance at the Competence Frontier</a>
+                </div>
+                <div class="card-byline">Shengkai Sun, Baobin Zhang, Zonghao Guo, Wanting Li, Zhengtai Xie</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  让LLM教师按学习者能力边界改进视觉动作策略
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.21809v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.21809v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文研究如何利用LLM智能体提升视觉语言动作策略在训练分布外的泛化能力。方法让LLM充当教师，依据当前学习策略的能力边界生成更有针对性的教学数据，而非仅在执行时充当辅助工具。核心创新是把教师纳入学习者感知的训练闭环。实验显示，该机制能针对策略薄弱处提供教学，从而改善VLA模型的迁移表现。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">openclaw</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-12</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.19969v1" target="_blank">ToolRoute: QoS-Aware Context Routing for Agent-as-a-Service Runtimes</a>
+                </div>
+                <div class="card-byline">Jize Wang, Zifei Shan, Hongbo Jin, Xinyi Le, Cailian Chen</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  面向OpenClaw类智能体运行时的上下文路由
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.19969v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.19969v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>论文以OpenClaw等自主代理即服务运行时为背景，研究上下文增长、交互过多和无效服务调用导致的服务质量问题。提出ToolRoute，根据任务与服务质量约束对上下文和外部服务进行动态路由。核心创新是将自主调用过程纳入统一的QoS管理。实验表明，合理路由可减少上下文膨胀和不必要交互，提高OpenClaw类系统的执行效率与运行质量。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+    
+  </table>
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://syhyyds-git.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
