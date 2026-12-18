@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2026年12月18日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2026年12月18日 · 星期五</div>
+    <div class="pills">
+      
+      <div class="pill">📄 arXiv <b>10</b> 篇</div>
+      
+      
+      <div class="pill">关键词：LLM Agent · think with image · skill learning · skill retrieval · skill refinement · skill evolution · openclaw</div>
+    </div>
+  </div>
+
+  <!-- 两栏并排 -->
+  <table class="content-table">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 arXiv 论文</span>
+        
+      </th>
+      <th>
+        &nbsp;&nbsp;<span class="col-header-xhs">📕 小红书笔记</span>
+      </th>
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">skill retrieval</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-17</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.27692v1" target="_blank">PRISM-DS: Closing the Task-Profile-to-Skill Loop for Data-Science Agents</a>
+                </div>
+                <div class="card-byline">Fan Shu, Yite Wang, Ruofan Wu, Boyi Liu, Zhewei Yao</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  构建数据科学代理从任务画像、诊断到技能修订的完整闭环。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.27692v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.27692v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>面向数据科学任务中模型选择与任务画像不匹配的问题，构建从任务画像到技能生成的闭环，使代理依据数据结构、评估指标和任务挑战选择技能并显式诊断失败。核心创新是串联技能获取、使用与反馈修订，实验显示其能减少对参数记忆和弱相关资源的依赖，提升端到端流程稳健性。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">skill retrieval</span>
+                    
+                    <span class="tag">skill evolution</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-17</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.28888v1" target="_blank">History-Aware and Scope-Constrained Skill Evolution for Coding Agents</a>
+                </div>
+                <div class="card-byline">Xuyang Zheng, Zhonghao Jiang, Zhongxin Liu, Tao Jiang, Jianfeng Chen</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  面向动态代码仓库，提出历史感知且范围受限的代理技能演化机制。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.28888v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.28888v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究代码仓库持续演进后，编码代理积累的技能可能过时并误导新任务的问题。提出结合历史感知与作用域约束的技能演化机制，使旧知识能够按当前任务语境被保留、修正或淘汰。动态代码任务实验显示，该机制优于静态知识积累方式，可减少过时技能对代理决策的负面影响。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-17</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.27839v1" target="_blank">VERGE-Mem: Counterfactual Policy Learning for Action-Conditioned Memory Intervention</a>
+                </div>
+                <div class="card-byline">Wenzhe Huang, Jiabao Dou, Canran Xiao</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  通过反事实策略学习判断记忆是否值得介入代理行动。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.27839v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.27839v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究相关且已验证的记忆何时应介入当前行动，避免无必要干预带来额外成本与干扰。提出反事实策略学习框架，通过比较采取与不采取记忆动作的预期效果，学习行动条件化的记忆介入策略。实验显示，该方法能更精准地调用有益记忆，减少冗余干预并提升长程代理的决策效果。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-17</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.28010v1" target="_blank">ODFuse: Observation-Dependency-Guided Step Fusion for Efficient Tool-Use Agents</a>
+                </div>
+                <div class="card-byline">Hyunwoo Jung, Sieun Park, Minkyu Shim, Youngki Lee</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  依据观测依赖融合工具调用步骤，减少代理模型重复推理。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.28010v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.28010v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>针对工具代理在每个短代码块后停止并重复模型推理的开销，提出由观测依赖关系引导的步骤融合方法，仅当后续操作确实依赖尚未取得的中间观测时才分步执行。核心创新是把原本隐式的依赖关系转化为显式调度依据。实验显示，该方法可减少模型调用和推理延迟，同时保持工具任务准确率。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-17</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.28038v1" target="_blank">Mark Now, Sweep Later: Scheduling Context Edits under Prefix Caching in LLM Agents</a>
+                </div>
+                <div class="card-byline">Haoxuan Jia, Yingguang Yang, Yang Liu, Shang Luo, Chenhao Wu</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  联合调度上下文编辑与前缀缓存，降低代理重复计算成本。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.28038v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.28038v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究前缀缓存下代理何时编辑旧工具结果与上下文，避免编辑后大量前缀被迫重新计算。提出依据缓存收益与任务价值联合调度的编辑策略，而非采用固定时间清理或简单遮蔽。实验揭示不同代理的最优编辑频率并不一致，该方法在降低上下文成本的同时保持任务性能并提升缓存利用率。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-17</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.28456v1" target="_blank">When Predicting the Environment Hurts Control: Loss Normalization and Target Alignment in Multi-Turn LLM Agents</a>
+                </div>
+                <div class="card-byline">Zihang Yu, Ruitong Liu, Siyuan Li, Junyu Lin, Yuxuan Tian</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  揭示观测预测损害多轮代理控制的损失与目标对齐机制。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.28456v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.28456v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究多轮LLM代理在预测环境观测以学习环境动力学时，反而损害闭环控制的原因。分析发现关键在于非对称token长度下的损失归一化，以及预测目标与实际执行动作的对齐程度。方法据此校正训练目标，实验表明合理对齐后观测预测可稳定提升控制，而不当设计会显著降低成功率。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-17</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.28717v1" target="_blank">Mitigating Early-Turn Credit Failure in Agentic RL via Rollout-Free Reattribution</a>
+                </div>
+                <div class="card-byline">Xuyuan Liu, Yeon Seonwoo, Limeng Cui, Tianyu Cao, Duanshun Li</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  无需额外采样，重分配长程代理训练中的早期回合信用。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.28717v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.28717v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>针对长程工具使用任务只有终局奖励、难以归因早期关键行动的问题，提出无需额外rollout的早期回合信用重分配方法，在不增加环境交互成本的前提下估计各回合对最终成功的贡献。该方法缓解稀疏奖励下早期错误被掩盖的问题，并提升代理在多步工具任务中的策略学习效果与样本效率。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    
+                    <span class="tag">arxiv</span>
+                    
+                  </div>
+                  <span class="card-date">2026-12-17</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.28783v1" target="_blank">Lossless but Meaningless: A Diagnostic for Latent Communication in Multi-Agent LLMs</a>
+                </div>
+                <div class="card-byline">Qinglin Zeng, Jusheng Zhang, Luozhang Xu, Jiangqi Huang, Ningyuan Liu</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  诊断多智能体潜变量通信是否真正无损且能够改善任务表现。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.28783v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.28783v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>检验多智能体LLM通过KV缓存、隐藏状态和嵌入等潜变量通信是否真正无损。提出诊断方法，分离信息保真与下游行为收益，发现潜通信中的微小差异可能被后续计算放大或消除。实验揭示“保真”不等于“有用”，纠正了仅凭重建效果判断多智能体潜通信优势的常见结论。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-17</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.29081v1" target="_blank">From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents</a>
+                </div>
+                <div class="card-byline">Hao Zhou, Yan Xin, Mandar Kulkarni, William Xia, Eyong Kim</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  以轨迹决策价值为核心，低开销筛选长期任务中的代理记忆。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.29081v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.29081v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>针对LLM代理反复运行时记忆选择成本高且价值难定义的问题，提出低开销、基于轨迹的记忆估值与选择方法，用记忆对未来行动的实际决策贡献而非仅相关性或新颖性来衡量价值。该方法无需额外训练生成式选择器或进行环境交互，实验表明可改善长期任务中的记忆利用与决策效果。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">LLM Agent</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-17</span>
+                </div>
+                <div class="card-title">
+                  <a href="http://arxiv.org/abs/2612.29390v1" target="_blank">Prefix-Cache Thrashing: Stability Limits and Admission Control in LLM Agent Serving</a>
+                </div>
+                <div class="card-byline">Akshat Valse, Mahdi Samani, Ali Jannesari</div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  分析代理服务缓存抖动边界，并以准入控制稳定系统性能。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="http://arxiv.org/abs/2612.29390v1" target="_blank">arXiv</a>
+                  
+                  <a class="btn btn-pdf" href="https://arxiv.org/pdf/2612.29390v1" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究多轮LLM代理服务中，缓存命中率越过系统阈值后反而出现持续缓存抖动的问题，并在SGLang与vLLM上分析FCFS调度下的稳定性边界。提出面向会话突发流量的准入控制以避免缓存雪崩，实验复现高并发下的命中率崩塌，并表明合理准入可稳定系统吞吐与尾延迟。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        <!-- 右栏：小红书 -->
+        <td>
+          
+            <div class="rest-cell">—</div>
+          
+        </td>
+      </tr>
+      
+    
+  </table>
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://syhyyds-git.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
